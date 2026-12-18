@@ -734,7 +734,7 @@
     <!-- JAVASCRIPT APPLICATION LOGIC + FIREBASE AUTH & FIRESTORE              -->
     <!-- ===================================================================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import {
             getAuth,
             createUserWithEmailAndPassword,
@@ -742,7 +742,7 @@
             signOut,
             onAuthStateChanged,
             updateProfile
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
         import {
             getFirestore,
             doc,
@@ -756,14 +756,14 @@
             getDocs,
             arrayUnion,
             arrayRemove
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
         // =====================================================================
         // PATCH NOTES / UPDATE LOG (Add new entries at the top of this array!)
         // =====================================================================
         const PATCH_NOTES = [
             {
-                version: "v1.0,2",
+                version: "v1.0.2",
                 date: "December 18, 2026",
                 title: "Player Profiles, Recent Games, Likes & Community Pages",
                 changes: [
