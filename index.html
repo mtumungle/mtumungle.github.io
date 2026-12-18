@@ -91,8 +91,8 @@
     <header class="border-b border-zinc-800 bg-[#0F0F12]/95 backdrop-blur-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand / Logo -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#FFCD00] text-black flex items-center justify-center font-black text-xl shadow-md select-none">
+            <button type="button" onclick="switchPage('game')" class="flex items-center gap-3 text-left group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFCD00] text-black flex items-center justify-center font-black text-xl shadow-md select-none group-hover:scale-105 transition">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2C9.5 2 7.5 4.2 7.5 6.8C7.5 8.7 8.6 10.3 10.2 11L6.5 18.5C6.1 19.3 6.7 20.2 7.6 20.2H16.4C17.3 20.2 17.9 19.3 17.5 18.5L13.8 11C15.4 10.3 16.5 8.7 16.5 6.8C16.5 4.2 14.5 2 12 2ZM4.5 8.5C3.1 8.5 2 9.8 2 11.4C2 13 3.1 14.3 4.5 14.3C5.9 14.3 7 13 7 11.4C7 9.8 5.9 8.5 4.5 8.5ZM19.5 8.5C18.1 8.5 17 9.8 17 11.4C17 13 18.1 14.3 19.5 14.3C20.9 14.3 22 13 22 11.4C22 9.8 20.9 8.5 19.5 8.5Z"/>
                     </svg>
@@ -108,9 +108,9 @@
                     </div>
                     <p class="text-xs text-zinc-400">Houghton, MI • One Mystery Husky Per Day</p>
                 </div>
-            </div>
+            </button>
 
-            <!-- Mode Switcher & Action Buttons -->
+            <!-- Action Buttons -->
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <!-- Account Button -->
                 <button id="btn-account" onclick="openAccountModal()" title="Account" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-zinc-200 transition flex items-center gap-1.5">
@@ -154,10 +154,43 @@
                 </button>
             </div>
         </div>
+
+        <!-- Multi-Page Navigation Tabs -->
+        <nav class="border-t border-zinc-800/80 bg-[#0B0B0D]/90">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1 sm:gap-2 overflow-x-auto py-2">
+                <button type="button" onclick="switchPage('game')" data-page="game" class="page-nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#FFCD00] text-black transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Game
+                </button>
+                <button type="button" onclick="switchPage('players')" data-page="players" class="page-nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white hover:bg-zinc-900 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Player Search
+                </button>
+                <button type="button" onclick="switchPage('updates')" data-page="updates" class="page-nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white hover:bg-zinc-900 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Update Log
+                </button>
+                <button type="button" onclick="switchPage('suggestions')" data-page="suggestions" class="page-nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white hover:bg-zinc-900 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                    </svg>
+                    Suggestions
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <!-- Main Game Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex flex-col items-center">
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: MAIN GAME VIEW                                                -->
+    <!-- ===================================================================== -->
+    <main id="page-game" class="page-view flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex flex-col items-center">
 
         <!-- Status & Search Bar Card -->
         <div class="w-full max-w-2xl bg-[#16161A] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl mtu-glow mb-6">
@@ -168,6 +201,9 @@
                     </span>
                     <span id="guess-counter" class="text-xs sm:text-sm font-semibold text-zinc-300">
                         Guess <span class="text-[#FFCD00] font-bold">0</span> / 8
+                    </span>
+                    <span id="game-timer-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300" title="Elapsed time for today's game">
+                        0:00
                     </span>
                 </div>
 
@@ -333,6 +369,124 @@
         </div>
     </main>
 
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: PLAYER SEARCH & PROFILES (WITH RECENT GAMES & LIKES)          -->
+    <!-- ===================================================================== -->
+    <section id="page-players" class="page-view hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+        <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl mtu-glow mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white">
+                        PLAYER <span class="text-[#FFCD00]">SEARCH</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Look up any Husky's highest streak, games played, guess distribution, and recent daily times.</p>
+                </div>
+            </div>
+
+            <form onsubmit="handlePlayerSearch(event)" class="flex gap-2">
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input
+                        type="text"
+                        id="player-search-input"
+                        placeholder="Search by username..."
+                        class="w-full pl-11 pr-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-[#FFCD00] focus:ring-2 focus:ring-[#FFCD00]/25 text-white placeholder-zinc-500 text-sm outline-none transition"
+                    />
+                </div>
+                <button type="submit" id="btn-player-search" class="px-5 py-3 rounded-xl bg-[#FFCD00] hover:bg-[#e6b800] text-black font-bold text-sm transition shrink-0">
+                    Search
+                </button>
+            </form>
+
+            <!-- Quick-pick top players -->
+            <div class="mt-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Browse Top Players</div>
+                <div id="top-players-chips" class="flex flex-wrap gap-2">
+                    <span class="text-xs text-zinc-500">Loading players...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Player Profile Container -->
+        <div id="player-profile-container" class="hidden space-y-5">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="player-search-empty" class="border-2 border-dashed border-zinc-800 rounded-2xl py-12 px-4 text-center text-zinc-500">
+            <p class="text-sm sm:text-base font-semibold text-zinc-400 mb-1">No player selected</p>
+            <p class="text-xs">Search for a username above or click one of the top players to view their stats and recent games.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: UPDATE LOG / PATCH NOTES                                      -->
+    <!-- ===================================================================== -->
+    <section id="page-updates" class="page-view hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+        <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl mtu-glow mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white">
+                        UPDATE <span class="text-[#FFCD00]">LOG</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Patch notes, roster updates, and new features for MTU Mungle.</p>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFCD00]/15 text-[#FFCD00] border border-[#FFCD00]/30">
+                    Latest Notes
+                </span>
+            </div>
+        </div>
+
+        <div id="patch-notes-list" class="space-y-4">
+            <!-- Populated dynamically from PATCH_NOTES array in JS -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: SUGGESTIONS & CORRECTIONS (EMBEDDED GOOGLE FORM)              -->
+    <!-- ===================================================================== -->
+    <section id="page-suggestions" class="page-view hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+        <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl mtu-glow mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white">
+                        SUGGESTIONS & <span class="text-[#FFCD00]">CORRECTIONS</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Spot a wrong PR, hometown, or relationship status? Have a feature idea? Let us know below!</p>
+                </div>
+                <a
+                    href="https://forms.gle/zKW3vJiS59NngowK6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2.5 rounded-xl bg-[#FFCD00] hover:bg-[#e6b800] text-black font-bold text-xs sm:text-sm transition inline-flex items-center gap-1.5 shrink-0"
+                >
+                    Open Form in New Tab
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-[#16161A] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="p-3 bg-zinc-900/90 border-b border-zinc-800 text-[11px] text-zinc-400 flex flex-wrap items-center justify-between gap-2">
+                <span>If the form below doesn't display inside the frame, click <strong class="text-[#FFCD00]">Open Form in New Tab</strong> above (Google Forms shortlinks sometimes block embedding unless replaced with the <code class="text-zinc-300">.../viewform?embedded=true</code> URL).</span>
+            </div>
+            <div class="w-full bg-zinc-950">
+                <iframe
+                    src="https://forms.gle/zKW3vJiS59NngowK6"
+                    title="MTU Mungle Suggestions & Corrections Form"
+                    class="w-full h-[720px] border-0 bg-white"
+                    loading="lazy"
+                >
+                    Loading form…
+                </iframe>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="border-t border-zinc-900 py-4 px-4 text-center text-xs text-zinc-500">
         Michigan Tech Huskies XC & Track & Field Fan Game • Resets Daily at Midnight
@@ -497,7 +651,7 @@
                 </div>
 
                 <div class="text-xs text-zinc-400 bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-3">
-                    Cloud Sync Active: Your stats, guess distribution graph, and daily puzzle lock sync automatically across devices.
+                    Cloud Sync Active: Your stats, guess distribution graph, recent games, and daily puzzle lock sync automatically across devices.
                 </div>
 
                 <div class="flex gap-2">
@@ -603,6 +757,45 @@
             arrayUnion,
             arrayRemove
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        // =====================================================================
+        // PATCH NOTES / UPDATE LOG (Add new entries at the top of this array!)
+        // =====================================================================
+        const PATCH_NOTES = [
+            {
+                version: "v1.2",
+                date: "December 2026",
+                title: "Player Profiles, Recent Games, Likes & Community Pages",
+                changes: [
+                    "Added multi-page navigation bar for Game, Player Search, Update Log, and Suggestions.",
+                    "Added Player Search page to view any player's highest streak, total games played, win %, and guess distribution.",
+                    "Added per-player Recent Games list showing how long it took to solve each day.",
+                    "Added a Like button (heart + count) so signed-in players can like someone's recent games.",
+                    "Added Update Log / Patch Notes page for tracking future updates and roster changes.",
+                    "Added Suggestions & Corrections page with the embedded Google Form."
+                ]
+            },
+            {
+                version: "v1.1",
+                date: "November 2026",
+                title: "Accounts, Leaderboard & Friends",
+                changes: [
+                    "Added Firebase Auth accounts with cloud-synced stats and daily progress.",
+                    "Added Longest Streaks Leaderboard modal.",
+                    "Added Friends modal to compare today's Mungle results."
+                ]
+            },
+            {
+                version: "v1.0",
+                date: "October 2026",
+                title: "Initial Launch of MTU Mungle",
+                changes: [
+                    "Launched daily mystery athlete guessing game for Michigan Tech XC & Track & Field.",
+                    "Imported 65-athlete roster with hometown distance/bearing, XC PR, event group, year joined, and relationship clues.",
+                    "Added deterministic daily rotation with a 30-day no-repeat window."
+                ]
+            }
+        ];
 
         // Your web app's Firebase configuration
         const firebaseConfig = {
@@ -774,8 +967,12 @@
         let guesses = [];
         let isGameOver = false;
         let isWon = false;
+        let gameStartTime = null; // ms timestamp when user started today's game
+        let lastDurationSeconds = null;
+        let recentGames = []; // Array of { date, targetId, won, guesses, durationSeconds, likes: [] }
         let countdownInterval = null;
         let currentUser = null; // { uid, email, username } or null for guest
+        let activeSearchedProfile = null; // { uid, data } currently viewed on Player Search page
 
         function createDefaultStats() {
             return {
@@ -788,6 +985,359 @@
         }
 
         let stats = createDefaultStats();
+
+        // =====================================================================
+        // MULTI-PAGE NAVIGATION
+        // =====================================================================
+        function switchPage(pageId) {
+            document.querySelectorAll(".page-view").forEach(el => el.classList.add("hidden"));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.remove("hidden");
+
+            document.querySelectorAll(".page-nav-btn").forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.className = "page-nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#FFCD00] text-black transition flex items-center gap-1.5";
+                } else {
+                    btn.className = "page-nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white hover:bg-zinc-900 transition flex items-center gap-1.5";
+                }
+            });
+
+            if (pageId === "players") {
+                loadTopPlayersChips();
+            } else if (pageId === "updates") {
+                renderPatchNotes();
+            }
+        }
+
+        // =====================================================================
+        // UPDATE LOG / PATCH NOTES RENDERER
+        // =====================================================================
+        function renderPatchNotes() {
+            const listEl = document.getElementById("patch-notes-list");
+            if (!listEl) return;
+
+            listEl.innerHTML = PATCH_NOTES.map((note, idx) => `
+                <article class="bg-[#16161A] border ${idx === 0 ? "border-[#FFCD00]/40" : "border-zinc-800"} rounded-2xl p-5 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg font-black text-xs ${idx === 0 ? "bg-[#FFCD00] text-black" : "bg-zinc-800 text-[#FFCD00]"}">
+                                ${note.version}
+                            </span>
+                            <h3 class="text-base sm:text-lg font-black text-white">${note.title}</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-zinc-400">${note.date}</span>
+                    </div>
+                    <ul class="space-y-1.5 text-sm text-zinc-300 list-disc list-inside">
+                        ${note.changes.map(c => `<li>${c}</li>`).join("")}
+                    </ul>
+                </article>
+            `).join("");
+        }
+
+        // =====================================================================
+        // DURATION FORMATTER
+        // =====================================================================
+        function formatDuration(totalSeconds) {
+            if (totalSeconds === null || totalSeconds === undefined || isNaN(totalSeconds)) return "—";
+            const secs = Math.max(0, Math.round(totalSeconds));
+            if (secs < 60) return `${secs}s`;
+            const mins = Math.floor(secs / 60);
+            const remSecs = secs % 60;
+            if (mins < 60) return `${mins}m ${remSecs}s`;
+            const hrs = Math.floor(mins / 60);
+            const remMins = mins % 60;
+            return `${hrs}h ${remMins}m`;
+        }
+
+        function formatClockTimer(totalSeconds) {
+            const secs = Math.max(0, Math.floor(totalSeconds));
+            const mins = Math.floor(secs / 60);
+            const remSecs = secs % 60;
+            return `${mins}:${String(remSecs).padStart(2, "0")}`;
+        }
+
+        // =====================================================================
+        // PLAYER SEARCH & PROFILES (WITH RECENT GAMES & LIKES)
+        // =====================================================================
+        async function loadTopPlayersChips() {
+            const chipsEl = document.getElementById("top-players-chips");
+            if (!chipsEl) return;
+
+            try {
+                const q = query(
+                    collection(db, "users"),
+                    orderBy("stats.maxStreak", "desc"),
+                    limit(10)
+                );
+                const snap = await getDocs(q);
+
+                if (snap.empty) {
+                    chipsEl.innerHTML = `<span class="text-xs text-zinc-500">No players found yet.</span>`;
+                    return;
+                }
+
+                chipsEl.innerHTML = snap.docs.map(d => {
+                    const data = d.data();
+                    const uname = data.username || "Unknown";
+                    return `
+                        <button
+                            type="button"
+                            onclick="viewPlayerProfile('${d.id}')"
+                            class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#FFCD00]/50 text-xs font-bold text-zinc-200 transition flex items-center gap-1.5"
+                        >
+                            <span>${uname}</span>
+                            <span class="text-[10px] text-[#FFCD00] font-black">${data.stats?.maxStreak ?? 0}</span>
+                        </button>
+                    `;
+                }).join("");
+            } catch (err) {
+                console.error("Error loading top players:", err);
+                chipsEl.innerHTML = `<span class="text-xs text-red-400">Could not load players.</span>`;
+            }
+        }
+
+        async function handlePlayerSearch(event) {
+            event.preventDefault();
+            const input = document.getElementById("player-search-input");
+            const btn = document.getElementById("btn-player-search");
+            const searchName = input.value.trim().toLowerCase();
+
+            if (!searchName) return;
+
+            btn.disabled = true;
+            btn.textContent = "...";
+
+            try {
+                const usernameSnap = await getDoc(doc(db, "usernames", searchName));
+                if (!usernameSnap.exists()) {
+                    showToast(`No player found named "${input.value.trim()}".`, "error");
+                    return;
+                }
+
+                const targetUid = usernameSnap.data().uid;
+                await viewPlayerProfile(targetUid);
+            } catch (err) {
+                console.error("Player search error:", err);
+                showToast("Could not search for player.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Search";
+            }
+        }
+
+        async function viewPlayerProfile(uid) {
+            const container = document.getElementById("player-profile-container");
+            const emptyState = document.getElementById("player-search-empty");
+
+            emptyState.classList.add("hidden");
+            container.classList.remove("hidden");
+            container.innerHTML = `<div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-8 text-center text-sm text-zinc-400">Loading player profile...</div>`;
+
+            try {
+                const userSnap = await getDoc(doc(db, "users", uid));
+                if (!userSnap.exists()) {
+                    container.innerHTML = `<div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-8 text-center text-sm text-red-400">Player profile not found.</div>`;
+                    return;
+                }
+
+                activeSearchedProfile = { uid, data: userSnap.data() };
+                renderPlayerProfile(activeSearchedProfile.uid, activeSearchedProfile.data);
+            } catch (err) {
+                console.error("Error loading player profile:", err);
+                container.innerHTML = `<div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-8 text-center text-sm text-red-400">Could not load player profile. Check Firestore permissions.</div>`;
+            }
+        }
+
+        function renderPlayerProfile(uid, data) {
+            const container = document.getElementById("player-profile-container");
+            const username = data.username || "Unknown";
+            const pStats = data.stats || createDefaultStats();
+            const played = pStats.played || 0;
+            const won = pStats.won || 0;
+            const winPct = played > 0 ? Math.round((won / played) * 100) : 0;
+            const curStreak = pStats.currentStreak || 0;
+            const maxStreak = pStats.maxStreak || 0;
+
+            const dist = pStats.guessDistribution || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 };
+            const maxVal = Math.max(1, ...Object.values(dist));
+
+            let distHtml = "";
+            for (let i = 1; i <= MAX_GUESSES; i++) {
+                const count = dist[i] || 0;
+                const widthPct = count > 0 ? Math.max(10, Math.round((count / maxVal) * 100)) : 7;
+                const barColor = count > 0 ? "bg-green-600 text-white" : "bg-zinc-800 text-zinc-400";
+                distHtml += `
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <span class="w-3 font-extrabold text-zinc-300 text-right">${i}</span>
+                        <div class="flex-1 bg-zinc-950/80 rounded-md overflow-hidden p-0.5">
+                            <div style="width: ${widthPct}%" class="${barColor} font-black text-[11px] px-2 py-0.5 rounded flex justify-end items-center transition-all duration-500">
+                                ${count}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Recent games strictly for THIS searched player
+            const games = Array.isArray(data.recentGames) ? [...data.recentGames] : [];
+            games.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+            let recentGamesHtml = "";
+            if (games.length === 0) {
+                recentGamesHtml = `<div class="text-center py-6 text-xs text-zinc-400">No recent games recorded yet for ${username}.</div>`;
+            } else {
+                recentGamesHtml = games.map(g => {
+                    const likesArr = Array.isArray(g.likes) ? g.likes : [];
+                    const likeCount = likesArr.length;
+                    const likedByMe = currentUser && likesArr.includes(currentUser.uid);
+                    const resultBadge = g.won
+                        ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-green-600/90 text-white">Won ${g.guesses}/${MAX_GUESSES}</span>`
+                        : `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-600/90 text-white">X/${MAX_GUESSES}</span>`;
+
+                    return `
+                        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div>
+                                    <div class="text-sm font-bold text-white">${g.date || "Unknown Date"}</div>
+                                    <div class="text-[11px] text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-[#FFCD00]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        Time: <span class="font-mono font-bold text-zinc-200">${formatDuration(g.durationSeconds)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                ${resultBadge}
+                                <button
+                                    type="button"
+                                    onclick="toggleLikeRecentGame('${uid}', '${g.date}')"
+                                    title="${likedByMe ? "Unlike" : "Like this game"}"
+                                    class="px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition ${
+                                        likedByMe
+                                            ? "bg-red-500/20 border-red-500/50 text-red-400 hover:bg-red-500/30"
+                                            : "bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-[#FFCD00]/50 hover:text-white"
+                                    }"
+                                >
+                                    <svg class="w-4 h-4" fill="${likedByMe ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                    <span>${likeCount}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            container.innerHTML = `
+                <!-- Profile Header & Key Stats -->
+                <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-[#FFCD00] text-black font-black text-2xl flex items-center justify-center shrink-0">
+                            ${username.charAt(0).toUpperCase()}
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-xl sm:text-2xl font-black text-white truncate">${username}</h3>
+                            <p class="text-xs text-zinc-400">MTU Mungle Player Profile</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800">
+                            <div class="text-2xl font-black text-[#FFCD00]">${maxStreak}</div>
+                            <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Highest Streak</div>
+                        </div>
+                        <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800">
+                            <div class="text-2xl font-black text-white">${played}</div>
+                            <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Games Played</div>
+                        </div>
+                        <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800">
+                            <div class="text-2xl font-black text-white">${winPct}%</div>
+                            <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Win %</div>
+                        </div>
+                        <div class="bg-zinc-900 p-3.5 rounded-xl border border-zinc-800">
+                            <div class="text-2xl font-black text-white">${curStreak}</div>
+                            <div class="text-[11px] text-zinc-400 font-semibold mt-0.5">Current Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guess / Play Distribution -->
+                <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#FFCD00] mb-3">Play Distribution</div>
+                    <div class="space-y-2">
+                        ${distHtml}
+                    </div>
+                </div>
+
+                <!-- Recent Games (ONLY for this player) -->
+                <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#FFCD00]">Recent Games • ${username}</div>
+                        <span class="text-[11px] text-zinc-400">${games.length} recorded</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${recentGamesHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function toggleLikeRecentGame(targetUid, gameDate) {
+            if (!currentUser) {
+                showToast("Sign in to like a player's recent game!", "info");
+                openAccountModal();
+                return;
+            }
+
+            try {
+                const userRef = doc(db, "users", targetUid);
+                const snap = await getDoc(userRef);
+                if (!snap.exists()) {
+                    showToast("Player profile not found.", "error");
+                    return;
+                }
+
+                const data = snap.data();
+                const games = Array.isArray(data.recentGames) ? [...data.recentGames] : [];
+                const idx = games.findIndex(g => g.date === gameDate);
+                if (idx === -1) return;
+
+                const likes = Array.isArray(games[idx].likes) ? [...games[idx].likes] : [];
+                const myIdx = likes.indexOf(currentUser.uid);
+                let nowLiked = false;
+
+                if (myIdx === -1) {
+                    likes.push(currentUser.uid);
+                    nowLiked = true;
+                } else {
+                    likes.splice(myIdx, 1);
+                    nowLiked = false;
+                }
+
+                games[idx] = { ...games[idx], likes };
+
+                await updateDoc(userRef, { recentGames: games });
+
+                // Refresh local view immediately
+                if (activeSearchedProfile && activeSearchedProfile.uid === targetUid) {
+                    activeSearchedProfile.data.recentGames = games;
+                    renderPlayerProfile(targetUid, activeSearchedProfile.data);
+                }
+
+                // If liking own game, keep local recentGames in sync
+                if (currentUser.uid === targetUid) {
+                    recentGames = games;
+                }
+
+                showToast(nowLiked ? "Liked game!" : "Removed like.", "success");
+            } catch (err) {
+                console.error("Like toggle error:", err);
+                showToast("Could not update like. Check Firestore rules to allow updating recentGames likes.", "error");
+            }
+        }
 
         // =====================================================================
         // FIREBASE AUTHENTICATION & FIRESTORE CLOUD SYNC
@@ -884,6 +1434,9 @@
                 const guestGuesses = [...guesses];
                 const guestGameOver = isGameOver;
                 const guestWon = isWon;
+                const guestStartTime = gameStartTime;
+                const guestDuration = lastDurationSeconds;
+                const guestRecent = [...recentGames];
 
                 // Create Firebase Auth user
                 const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -899,6 +1452,9 @@
                 guesses = guestGuesses;
                 isGameOver = guestGameOver;
                 isWon = guestWon;
+                gameStartTime = guestStartTime;
+                lastDurationSeconds = guestDuration;
+                recentGames = guestRecent;
 
                 // Reserve username and save user profile/stats to Firestore
                 await setDoc(usernameRef, {
@@ -975,7 +1531,6 @@
             try {
                 const userSnap = await getDoc(doc(db, "users", uid));
                 if (!userSnap.exists()) {
-                    // First time signing in without a user doc yet
                     await syncToCloud();
                     return;
                 }
@@ -995,6 +1550,8 @@
                     updateStatsUI();
                 }
 
+                recentGames = Array.isArray(data.recentGames) ? data.recentGames : [];
+
                 const daily = data.dailyProgress;
                 if (daily && daily.date === getTodayKey() && daily.targetId === targetAthlete.id) {
                     guesses = (daily.guessIds || [])
@@ -1002,10 +1559,14 @@
                         .filter(Boolean);
                     isGameOver = Boolean(daily.isGameOver);
                     isWon = Boolean(daily.isWon);
+                    gameStartTime = daily.startTime || null;
+                    lastDurationSeconds = daily.durationSeconds ?? null;
                 } else {
                     guesses = [];
                     isGameOver = false;
                     isWon = false;
+                    gameStartTime = null;
+                    lastDurationSeconds = null;
                 }
 
                 renderAllGuesses(false);
@@ -1024,12 +1585,15 @@
                     username: currentUser.username,
                     email: currentUser.email,
                     stats,
+                    recentGames: recentGames.slice(0, 30),
                     dailyProgress: {
                         date: getTodayKey(),
                         targetId: targetAthlete.id,
                         guessIds: guesses.map(g => g.id),
                         isGameOver,
-                        isWon
+                        isWon,
+                        startTime: gameStartTime,
+                        durationSeconds: lastDurationSeconds
                     },
                     updatedAt: new Date().toISOString()
                 }, { merge: true });
@@ -1070,7 +1634,7 @@
                         : (rank === 2 ? "bg-zinc-300 text-black" : (rank === 3 ? "bg-amber-700 text-white" : "bg-zinc-800 text-zinc-300"));
 
                     const row = `
-                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${isMe ? "bg-[#FFCD00]/10 border-[#FFCD00]/40" : "bg-zinc-900 border-zinc-800"}">
+                        <button type="button" onclick="closeModal('leaderboard-modal'); switchPage('players'); viewPlayerProfile('${d.id}');" class="w-full text-left flex items-center justify-between gap-3 p-3 rounded-xl border hover:border-[#FFCD00]/50 transition ${isMe ? "bg-[#FFCD00]/10 border-[#FFCD00]/40" : "bg-zinc-900 border-zinc-800"}">
                             <div class="flex items-center gap-3 min-w-0">
                                 <span class="w-7 h-7 rounded-lg font-black text-xs flex items-center justify-center shrink-0 ${badgeColor}">
                                     ${rank}
@@ -1086,7 +1650,7 @@
                                 <div class="text-lg font-black text-[#FFCD00] leading-none">${maxStreak}</div>
                                 <div class="text-[10px] uppercase tracking-wider text-zinc-400">Max</div>
                             </div>
-                        </div>
+                        </button>
                     `;
                     rank++;
                     return row;
@@ -1207,12 +1771,12 @@
 
                     return `
                         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="text-sm font-bold text-white truncate">${data.username || "Unknown"}</div>
+                            <button type="button" onclick="closeModal('friends-modal'); switchPage('players'); viewPlayerProfile('${uid}');" class="min-w-0 text-left group">
+                                <div class="text-sm font-bold text-white truncate group-hover:text-[#FFCD00] transition">${data.username || "Unknown"}</div>
                                 <div class="text-[11px] text-zinc-400 mt-0.5">
                                     Streak: <span class="text-[#FFCD00] font-bold">${data.stats?.currentStreak ?? 0}</span> • Max: ${data.stats?.maxStreak ?? 0}
                                 </div>
-                            </div>
+                            </button>
                             <div class="flex items-center gap-2 shrink-0">
                                 ${statusBadge}
                                 <button onclick="removeFriend('${uid}')" title="Remove Friend" class="p-1 text-zinc-500 hover:text-red-400 transition">✕</button>
@@ -1353,6 +1917,8 @@
                     guesses = [];
                     isGameOver = false;
                     isWon = false;
+                    gameStartTime = null;
+                    lastDurationSeconds = null;
                     renderAllGuesses(false);
                     updateUIState();
                     updateStatsUI();
@@ -1363,6 +1929,17 @@
                 const timerEl = document.getElementById("next-mungle-timer");
                 if (timerEl) {
                     timerEl.textContent = getFormattedTimeUntilMidnight();
+                }
+
+                const gameTimerBadge = document.getElementById("game-timer-badge");
+                if (gameTimerBadge) {
+                    if (isGameOver && lastDurationSeconds !== null) {
+                        gameTimerBadge.textContent = formatDuration(lastDurationSeconds);
+                    } else if (gameStartTime) {
+                        gameTimerBadge.textContent = formatClockTimer((Date.now() - gameStartTime) / 1000);
+                    } else {
+                        gameTimerBadge.textContent = "0:00";
+                    }
                 }
             }, 1000);
         }
@@ -1388,6 +1965,8 @@
                         .filter(Boolean);
                     isGameOver = Boolean(savedDaily.isGameOver);
                     isWon = Boolean(savedDaily.isWon);
+                    gameStartTime = savedDaily.startTime || null;
+                    lastDurationSeconds = savedDaily.durationSeconds ?? null;
                     renderAllGuesses(false);
                     return;
                 }
@@ -1397,6 +1976,8 @@
             guesses = [];
             isGameOver = false;
             isWon = false;
+            gameStartTime = null;
+            lastDurationSeconds = null;
             renderAllGuesses(false);
         }
 
@@ -1410,7 +1991,9 @@
                         targetId: targetAthlete.id,
                         guessIds: guesses.map(g => g.id),
                         isGameOver,
-                        isWon
+                        isWon,
+                        startTime: gameStartTime,
+                        durationSeconds: lastDurationSeconds
                     }));
                 } catch (e) {
                     console.error("Error saving guest progress:", e);
@@ -1702,6 +2285,11 @@
                 return;
             }
 
+            // Start the per-day timer on the first guess
+            if (!gameStartTime) {
+                gameStartTime = Date.now();
+            }
+
             guesses.push(athlete);
             document.getElementById("athlete-search-input").value = "";
             document.getElementById("autocomplete-dropdown").classList.add("hidden");
@@ -1712,7 +2300,8 @@
             if (wonNow || lostNow) {
                 isGameOver = true;
                 isWon = wonNow;
-                recordGameOutcome(wonNow, guesses.length);
+                lastDurationSeconds = Math.max(1, Math.round((Date.now() - gameStartTime) / 1000));
+                recordGameOutcome(wonNow, guesses.length, lastDurationSeconds);
             }
 
             saveDailyProgress();
@@ -1720,7 +2309,7 @@
             updateUIState();
         }
 
-        function recordGameOutcome(won, guessCount) {
+        function recordGameOutcome(won, guessCount, durationSeconds) {
             stats.played += 1;
             if (won) {
                 stats.won += 1;
@@ -1735,6 +2324,26 @@
             } else {
                 stats.currentStreak = 0;
             }
+
+            // Record into recentGames for the player's profile
+            const today = getTodayKey();
+            const entry = {
+                date: today,
+                targetId: targetAthlete.id,
+                won,
+                guesses: guessCount,
+                durationSeconds: durationSeconds ?? 0,
+                likes: []
+            };
+            const existingIdx = recentGames.findIndex(g => g.date === today);
+            if (existingIdx !== -1) {
+                entry.likes = Array.isArray(recentGames[existingIdx].likes) ? recentGames[existingIdx].likes : [];
+                recentGames[existingIdx] = entry;
+            } else {
+                recentGames.unshift(entry);
+            }
+            recentGames = recentGames.slice(0, 30);
+
             saveStats();
         }
 
@@ -1823,9 +2432,20 @@
             const input = document.getElementById("athlete-search-input");
             const submitBtn = document.getElementById("btn-submit-guess");
             const banner = document.getElementById("game-over-banner");
+            const gameTimerBadge = document.getElementById("game-timer-badge");
 
             modeBadge.textContent = `DAILY • ${getTodayKey()}`;
             guessCounter.innerHTML = `Guess <span class="text-[#FFCD00] font-bold">${guesses.length}</span> / ${MAX_GUESSES}`;
+
+            if (gameTimerBadge) {
+                if (isGameOver && lastDurationSeconds !== null) {
+                    gameTimerBadge.textContent = formatDuration(lastDurationSeconds);
+                } else if (gameStartTime) {
+                    gameTimerBadge.textContent = formatClockTimer((Date.now() - gameStartTime) / 1000);
+                } else {
+                    gameTimerBadge.textContent = "0:00";
+                }
+            }
 
             if (isGameOver) {
                 input.disabled = true;
@@ -1834,9 +2454,16 @@
                 input.placeholder = "Daily Mungle complete! Come back tomorrow for a new Husky.";
 
                 const countdownHtml = `
-                    <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 border border-zinc-700/80 text-[11px] font-semibold text-zinc-300">
-                        <span>Next Mungle in</span>
-                        <span id="next-mungle-timer" class="font-mono font-bold text-[#FFCD00]">${getFormattedTimeUntilMidnight()}</span>
+                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 border border-zinc-700/80 text-[11px] font-semibold text-zinc-300">
+                            <span>Next Mungle in</span>
+                            <span id="next-mungle-timer" class="font-mono font-bold text-[#FFCD00]">${getFormattedTimeUntilMidnight()}</span>
+                        </div>
+                        ${lastDurationSeconds !== null ? `
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 border border-zinc-700/80 text-[11px] font-semibold text-zinc-300">
+                            <span>Time:</span>
+                            <span class="font-mono font-bold text-[#FFCD00]">${formatDuration(lastDurationSeconds)}</span>
+                        </div>` : ""}
                     </div>
                 `;
 
@@ -1935,7 +2562,8 @@
             }
 
             const statusEmoji = (status) => status === "exact" ? "🟩" : (status === "close" ? "🟨" : "⬛");
-            const header = `MTU Mungle (${getTodayKey()}) ${isWon ? guesses.length : "X"}/${MAX_GUESSES} 🐾`;
+            const timeSuffix = lastDurationSeconds !== null ? ` (${formatDuration(lastDurationSeconds)})` : "";
+            const header = `MTU Mungle (${getTodayKey()}) ${isWon ? guesses.length : "X"}/${MAX_GUESSES}${timeSuffix} 🐾`;
 
             const rows = guesses.map(g => {
                 const ev = evaluateGuess(g, targetAthlete);
@@ -2002,6 +2630,10 @@
         }
 
         // Expose functions called by inline HTML onclick/onsubmit attributes
+        window.switchPage = switchPage;
+        window.handlePlayerSearch = handlePlayerSearch;
+        window.viewPlayerProfile = viewPlayerProfile;
+        window.toggleLikeRecentGame = toggleLikeRecentGame;
         window.openAccountModal = openAccountModal;
         window.openLeaderboardModal = openLeaderboardModal;
         window.openFriendsModal = openFriendsModal;
@@ -2023,6 +2655,7 @@
         loadRoster();
         loadGuestStats();
         setupSearchListeners();
+        renderPatchNotes();
         initGame();
 
         onAuthStateChanged(auth, async (user) => {
