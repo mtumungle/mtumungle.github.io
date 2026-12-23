@@ -92,10 +92,12 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand / Logo -->
             <button type="button" onclick="switchPage('game')" class="flex items-center gap-3 text-left group">
-                <div class="w-10 h-10 rounded-xl bg-[#FFCD00] text-black flex items-center justify-center font-black text-xl shadow-md select-none group-hover:scale-105 transition">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C9.5 2 7.5 4.2 7.5 6.8C7.5 8.7 8.6 10.3 10.2 11L6.5 18.5C6.1 19.3 6.7 20.2 7.6 20.2H16.4C17.3 20.2 17.9 19.3 17.5 18.5L13.8 11C15.4 10.3 16.5 8.7 16.5 6.8C16.5 4.2 14.5 2 12 2ZM4.5 8.5C3.1 8.5 2 9.8 2 11.4C2 13 3.1 14.3 4.5 14.3C5.9 14.3 7 13 7 11.4C7 9.8 5.9 8.5 4.5 8.5ZM19.5 8.5C18.1 8.5 17 9.8 17 11.4C17 13 18.1 14.3 19.5 14.3C20.9 14.3 22 13 22 11.4C22 9.8 20.9 8.5 19.5 8.5Z"/>
-                    </svg>
+                <div class="w-10 h-10 rounded-xl bg-[#0F0F12] flex items-center justify-center overflow-hidden shadow-md select-none group-hover:scale-105 transition p-1">
+                    <img
+                        src="mtu-logo.png"
+                        alt="Michigan Tech Huskies Logo"
+                        class="w-full h-full object-contain"
+                    />
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -106,7 +108,7 @@
                             Huskies XC & T&F
                         </span>
                     </div>
-                    <p class="text-xs text-zinc-400">Houghton, MI • One Mystery Husky Per Day</p>
+                    <p class="text-xs text-zinc-400">Michigan Tech XC & TF Mystery Athlete Guessing Game</p>
                 </div>
             </button>
 
@@ -650,6 +652,49 @@
                     </div>
                 </div>
 
+                <!-- Custom Name Color Section (Unlocked at 10+ games played) -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#FFCD00]">Name Color</span>
+                        <span id="name-color-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Locked</span>
+                    </div>
+
+                    <div id="name-color-locked" class="hidden text-xs text-zinc-400">
+                        Play <span id="name-color-games-left" class="text-[#FFCD00] font-bold">10</span> more game(s) to unlock a custom name color.
+                    </div>
+
+                    <div id="name-color-ray-special" class="hidden text-xs text-zinc-300">
+                        Your special Huskies style (<span class="font-black" style="color:#000000; text-shadow:0 0 2px rgba(255,205,0,0.85), 0 0 1px #FFCD00;">r</span><span class="font-black text-[#FFCD00]">a</span><span class="font-black" style="color:#000000; text-shadow:0 0 2px rgba(255,205,0,0.85), 0 0 1px #FFCD00;">y</span>) is active automatically!
+                    </div>
+
+                    <div id="name-color-unlocked" class="hidden space-y-2.5">
+                        <p class="text-[11px] text-zinc-400">Pick one color for your username across profiles, leaderboards, and friends.</p>
+                        <div class="flex items-center gap-2">
+                            <input
+                                type="color"
+                                id="name-color-picker"
+                                value="#FFCD00"
+                                class="w-11 h-9 rounded-lg bg-zinc-950 border border-zinc-700 cursor-pointer p-0.5"
+                            />
+                            <button
+                                type="button"
+                                onclick="saveNameColor()"
+                                id="btn-save-name-color"
+                                class="flex-1 py-2 rounded-lg bg-[#FFCD00] hover:bg-[#e6b800] text-black font-bold text-xs transition"
+                            >
+                                Save Color
+                            </button>
+                            <button
+                                type="button"
+                                onclick="resetNameColor()"
+                                class="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs transition"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="text-xs text-zinc-400 bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-3">
                     Cloud Sync Active: Your stats, guess distribution graph, recent games, and daily puzzle lock sync automatically across devices.
                 </div>
@@ -762,6 +807,17 @@
         // PATCH NOTES / UPDATE LOG (Add new entries at the top of this array!)
         // =====================================================================
         const PATCH_NOTES = [
+            {
+                version: "v1.0.3",
+                date: "December 22, 2026",
+                title: "Game Balances, User Colors, and Other Tweaks",
+                changes: [
+                    "Removed the distance (in miles/km) away from hometown when guessing.",
+                    "Switched old paw print logo to Michigan Tech logo.",
+                    "Added an add/remove friend button on player search.",
+                    "Added the ability for users to have a color for their username after 10+ plays"
+                ]
+            },
             {
                 version: "v1.0.2",
                 date: "December 18, 2026",
@@ -966,7 +1022,8 @@
         let lastDurationSeconds = null;
         let recentGames = []; // Array of { date, targetId, won, guesses, durationSeconds, likes: [] }
         let countdownInterval = null;
-        let currentUser = null; // { uid, email, username } or null for guest
+        let currentUser = null; // { uid, email, username, nameColor } or null for guest
+        let currentUserFriends = []; // array of friend UIDs for logged-in user
         let activeSearchedProfile = null; // { uid, data } currently viewed on Player Search page
 
         function createDefaultStats() {
@@ -980,6 +1037,92 @@
         }
 
         let stats = createDefaultStats();
+
+        // =====================================================================
+        // USERNAME COLOR & HTML ESCAPING HELPERS
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function formatUsernameHTML(username, nameColor = null) {
+            const safeName = String(username || "Unknown");
+            // Special rule for username "ray": 1st letter black, 2nd letter yellow, 3rd letter black
+            if (safeName.toLowerCase() === "ray") {
+                const c0 = escapeHtml(safeName.charAt(0));
+                const c1 = escapeHtml(safeName.charAt(1));
+                const c2 = escapeHtml(safeName.charAt(2));
+                const blackStyle = "color: #000000; text-shadow: 0 0 2px rgba(255, 205, 0, 0.85), 0 0 1px #FFCD00;";
+                return `<span class="inline-flex items-baseline"><span style="${blackStyle}">${c0}</span><span style="color: #FFCD00;">${c1}</span><span style="${blackStyle}">${c2}</span></span>`;
+            }
+
+            if (nameColor && /^#[0-9a-fA-F]{6}$/.test(String(nameColor))) {
+                return `<span style="color: ${nameColor};">${escapeHtml(safeName)}</span>`;
+            }
+
+            return escapeHtml(safeName);
+        }
+
+        async function saveNameColor() {
+            if (!currentUser) return;
+            if ((currentUser.username || "").toLowerCase() === "ray") {
+                showToast("Your special Huskies name style is already active!", "info");
+                return;
+            }
+            if ((stats.played || 0) < 10) {
+                showToast("Play 10+ games to unlock a custom name color!", "error");
+                return;
+            }
+
+            const picker = document.getElementById("name-color-picker");
+            const btn = document.getElementById("btn-save-name-color");
+            const color = picker ? picker.value : "#FFCD00";
+
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), {
+                    nameColor: color
+                });
+                currentUser.nameColor = color;
+                updateAccountUI();
+                if (activeSearchedProfile && activeSearchedProfile.uid === currentUser.uid) {
+                    activeSearchedProfile.data.nameColor = color;
+                    renderPlayerProfile(currentUser.uid, activeSearchedProfile.data);
+                }
+                showToast("Name color updated!", "success");
+            } catch (err) {
+                console.error("Save name color error:", err);
+                showToast("Could not save name color.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Save Color";
+            }
+        }
+
+        async function resetNameColor() {
+            if (!currentUser) return;
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), {
+                    nameColor: null
+                });
+                currentUser.nameColor = null;
+                updateAccountUI();
+                if (activeSearchedProfile && activeSearchedProfile.uid === currentUser.uid) {
+                    activeSearchedProfile.data.nameColor = null;
+                    renderPlayerProfile(currentUser.uid, activeSearchedProfile.data);
+                }
+                showToast("Name color reset to default.", "info");
+            } catch (err) {
+                console.error("Reset name color error:", err);
+                showToast("Could not reset name color.", "error");
+            }
+        }
 
         // =====================================================================
         // MULTI-PAGE NAVIGATION
@@ -1052,7 +1195,7 @@
         }
 
         // =====================================================================
-        // PLAYER SEARCH & PROFILES (WITH RECENT GAMES & LIKES)
+        // PLAYER SEARCH & PROFILES (WITH FRIENDS, RECENT GAMES & LIKES)
         // =====================================================================
         async function loadTopPlayersChips() {
             const chipsEl = document.getElementById("top-players-chips");
@@ -1074,13 +1217,14 @@
                 chipsEl.innerHTML = snap.docs.map(d => {
                     const data = d.data();
                     const uname = data.username || "Unknown";
+                    const pColor = (data.stats?.played || 0) >= 10 ? data.nameColor : null;
                     return `
                         <button
                             type="button"
                             onclick="viewPlayerProfile('${d.id}')"
                             class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#FFCD00]/50 text-xs font-bold text-zinc-200 transition flex items-center gap-1.5"
                         >
-                            <span>${uname}</span>
+                            <span>${formatUsernameHTML(uname, pColor)}</span>
                             <span class="text-[10px] text-[#FFCD00] font-black">${data.stats?.maxStreak ?? 0}</span>
                         </button>
                     `;
@@ -1143,6 +1287,47 @@
             }
         }
 
+        async function toggleFriendFromProfile(targetUid, targetUsername) {
+            if (!currentUser) {
+                showToast("Sign in to add or remove friends!", "info");
+                openAccountModal();
+                return;
+            }
+            if (targetUid === currentUser.uid) {
+                showToast("You can't add yourself!", "error");
+                return;
+            }
+
+            const btn = document.getElementById("btn-profile-friend-toggle");
+            if (btn) btn.disabled = true;
+
+            const isAlreadyFriend = currentUserFriends.includes(targetUid);
+
+            try {
+                if (isAlreadyFriend) {
+                    await updateDoc(doc(db, "users", currentUser.uid), {
+                        friends: arrayRemove(targetUid)
+                    });
+                    currentUserFriends = currentUserFriends.filter(id => id !== targetUid);
+                    showToast(`Removed ${targetUsername} from friends.`, "info");
+                } else {
+                    await updateDoc(doc(db, "users", currentUser.uid), {
+                        friends: arrayUnion(targetUid)
+                    });
+                    currentUserFriends.push(targetUid);
+                    showToast(`Added ${targetUsername} as a friend!`, "success");
+                }
+
+                if (activeSearchedProfile && activeSearchedProfile.uid === targetUid) {
+                    renderPlayerProfile(activeSearchedProfile.uid, activeSearchedProfile.data);
+                }
+            } catch (err) {
+                console.error("Toggle friend error:", err);
+                showToast("Could not update friends list.", "error");
+                if (btn) btn.disabled = false;
+            }
+        }
+
         function renderPlayerProfile(uid, data) {
             const container = document.getElementById("player-profile-container");
             const username = data.username || "Unknown";
@@ -1152,6 +1337,38 @@
             const winPct = played > 0 ? Math.round((won / played) * 100) : 0;
             const curStreak = pStats.currentStreak || 0;
             const maxStreak = pStats.maxStreak || 0;
+            const pColor = played >= 10 ? data.nameColor : null;
+            const formattedName = formatUsernameHTML(username, pColor);
+
+            const isMe = currentUser && currentUser.uid === uid;
+            const isFriend = currentUser && currentUserFriends.includes(uid);
+
+            let friendActionHtml = "";
+            if (!isMe) {
+                if (isFriend) {
+                    friendActionHtml = `
+                        <button
+                            type="button"
+                            id="btn-profile-friend-toggle"
+                            onclick="toggleFriendFromProfile('${uid}', '${escapeHtml(username).replace(/'/g, "\\'")}')"
+                            class="px-4 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-400 font-bold text-xs sm:text-sm transition shrink-0"
+                        >
+                            Unfriend
+                        </button>
+                    `;
+                } else {
+                    friendActionHtml = `
+                        <button
+                            type="button"
+                            id="btn-profile-friend-toggle"
+                            onclick="toggleFriendFromProfile('${uid}', '${escapeHtml(username).replace(/'/g, "\\'")}')"
+                            class="px-4 py-2 rounded-xl bg-[#FFCD00] hover:bg-[#e6b800] text-black font-bold text-xs sm:text-sm transition shrink-0"
+                        >
+                            + Add Friend
+                        </button>
+                    `;
+                }
+            }
 
             const dist = pStats.guessDistribution || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 };
             const maxVal = Math.max(1, ...Object.values(dist));
@@ -1179,7 +1396,7 @@
 
             let recentGamesHtml = "";
             if (games.length === 0) {
-                recentGamesHtml = `<div class="text-center py-6 text-xs text-zinc-400">No recent games recorded yet for ${username}.</div>`;
+                recentGamesHtml = `<div class="text-center py-6 text-xs text-zinc-400">No recent games recorded yet for ${escapeHtml(username)}.</div>`;
             } else {
                 recentGamesHtml = games.map(g => {
                     const likesArr = Array.isArray(g.likes) ? g.likes : [];
@@ -1229,14 +1446,17 @@
             container.innerHTML = `
                 <!-- Profile Header & Key Stats -->
                 <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-                    <div class="flex items-center gap-4 mb-5">
-                        <div class="w-14 h-14 rounded-2xl bg-[#FFCD00] text-black font-black text-2xl flex items-center justify-center shrink-0">
-                            ${username.charAt(0).toUpperCase()}
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FFCD00] text-black font-black text-2xl flex items-center justify-center shrink-0">
+                                ${escapeHtml(username.charAt(0).toUpperCase())}
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl sm:text-2xl font-black text-white truncate">${formattedName}</h3>
+                                <p class="text-xs text-zinc-400">MTU Mungle Player Profile</p>
+                            </div>
                         </div>
-                        <div class="min-w-0">
-                            <h3 class="text-xl sm:text-2xl font-black text-white truncate">${username}</h3>
-                            <p class="text-xs text-zinc-400">MTU Mungle Player Profile</p>
-                        </div>
+                        ${friendActionHtml}
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -1270,7 +1490,7 @@
                 <!-- Recent Games (ONLY for this player) -->
                 <div class="bg-[#16161A] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
                     <div class="flex items-center justify-between gap-2 mb-3">
-                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#FFCD00]">Recent Games • ${username}</div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#FFCD00]">Recent Games • ${formattedName}</div>
                         <span class="text-[11px] text-zinc-400">${games.length} recorded</span>
                     </div>
                     <div class="space-y-2.5">
@@ -1344,13 +1564,48 @@
             const profileView = document.getElementById("account-profile-view");
 
             if (currentUser) {
-                btnLabel.textContent = currentUser.username;
+                const isRay = (currentUser.username || "").toLowerCase() === "ray";
+                const eligibleColor = (stats.played || 0) >= 10 || isRay;
+                const displayColor = eligibleColor ? currentUser.nameColor : null;
+                const styledUsername = formatUsernameHTML(currentUser.username, displayColor);
+
+                btnLabel.innerHTML = styledUsername;
                 statsSubtitle.textContent = `Signed in as ${currentUser.username} (${currentUser.email})`;
                 authView.classList.add("hidden");
                 profileView.classList.remove("hidden");
-                document.getElementById("profile-username").textContent = currentUser.username;
+                document.getElementById("profile-username").innerHTML = styledUsername;
                 document.getElementById("profile-email").textContent = currentUser.email;
                 document.getElementById("profile-avatar").textContent = currentUser.username.charAt(0).toUpperCase();
+
+                // Update Name Color UI in Account Modal
+                const badgeEl = document.getElementById("name-color-badge");
+                const lockedEl = document.getElementById("name-color-locked");
+                const unlockedEl = document.getElementById("name-color-unlocked");
+                const rayEl = document.getElementById("name-color-ray-special");
+                const gamesLeftEl = document.getElementById("name-color-games-left");
+                const pickerEl = document.getElementById("name-color-picker");
+
+                if (isRay) {
+                    badgeEl.textContent = "Special";
+                    badgeEl.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFCD00]/20 text-[#FFCD00]";
+                    lockedEl.classList.add("hidden");
+                    unlockedEl.classList.add("hidden");
+                    rayEl.classList.remove("hidden");
+                } else if ((stats.played || 0) >= 10) {
+                    badgeEl.textContent = "Unlocked";
+                    badgeEl.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-600/25 text-green-400";
+                    lockedEl.classList.add("hidden");
+                    rayEl.classList.add("hidden");
+                    unlockedEl.classList.remove("hidden");
+                    if (pickerEl) pickerEl.value = currentUser.nameColor || "#FFCD00";
+                } else {
+                    badgeEl.textContent = "10+ Games";
+                    badgeEl.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400";
+                    lockedEl.classList.remove("hidden");
+                    unlockedEl.classList.add("hidden");
+                    rayEl.classList.add("hidden");
+                    if (gamesLeftEl) gamesLeftEl.textContent = String(Math.max(0, 10 - (stats.played || 0)));
+                }
             } else {
                 btnLabel.textContent = "Sign In";
                 statsSubtitle.textContent = "Guest Session (Sign in to sync across devices)";
@@ -1440,8 +1695,10 @@
                 currentUser = {
                     uid: cred.user.uid,
                     email: cred.user.email,
-                    username
+                    username,
+                    nameColor: null
                 };
+                currentUserFriends = [];
 
                 stats = guestStats;
                 guesses = guestGuesses;
@@ -1531,9 +1788,12 @@
                 }
 
                 const data = userSnap.data();
-                if (data.username && currentUser) {
-                    currentUser.username = data.username;
+                if (currentUser) {
+                    if (data.username) currentUser.username = data.username;
+                    currentUser.nameColor = data.nameColor || null;
                 }
+
+                currentUserFriends = Array.isArray(data.friends) ? [...data.friends] : [];
 
                 if (data.stats) {
                     const defaults = createDefaultStats();
@@ -1567,6 +1827,9 @@
                 renderAllGuesses(false);
                 updateUIState();
                 updateAccountUI();
+                if (activeSearchedProfile) {
+                    renderPlayerProfile(activeSearchedProfile.uid, activeSearchedProfile.data);
+                }
             } catch (err) {
                 console.error("Failed to load cloud data:", err);
                 showToast("Loaded local session (check Firestore rules if offline).", "info");
@@ -1579,6 +1842,7 @@
                 await setDoc(doc(db, "users", currentUser.uid), {
                     username: currentUser.username,
                     email: currentUser.email,
+                    nameColor: currentUser.nameColor || null,
                     stats,
                     recentGames: recentGames.slice(0, 30),
                     dailyProgress: {
@@ -1624,6 +1888,7 @@
                     const isMe = currentUser && d.id === currentUser.uid;
                     const maxStreak = data.stats?.maxStreak ?? 0;
                     const curStreak = data.stats?.currentStreak ?? 0;
+                    const pColor = (data.stats?.played || 0) >= 10 ? data.nameColor : null;
                     const badgeColor = rank === 1
                         ? "bg-[#FFCD00] text-black"
                         : (rank === 2 ? "bg-zinc-300 text-black" : (rank === 3 ? "bg-amber-700 text-white" : "bg-zinc-800 text-zinc-300"));
@@ -1636,7 +1901,7 @@
                                 </span>
                                 <div class="min-w-0">
                                     <div class="text-sm font-bold text-white truncate">
-                                        ${data.username || "Unknown"}${isMe ? ` <span class="text-[10px] text-[#FFCD00]">(You)</span>` : ""}
+                                        ${formatUsernameHTML(data.username || "Unknown", pColor)}${isMe ? ` <span class="text-[10px] text-[#FFCD00]">(You)</span>` : ""}
                                     </div>
                                     <div class="text-[11px] text-zinc-400">Current streak: ${curStreak}</div>
                                 </div>
@@ -1703,11 +1968,17 @@
                 await updateDoc(doc(db, "users", currentUser.uid), {
                     friends: arrayUnion(friendUid)
                 });
+                if (!currentUserFriends.includes(friendUid)) {
+                    currentUserFriends.push(friendUid);
+                }
 
                 const displayFriendName = input.value.trim() || friendUsername;
                 input.value = "";
                 showToast(`Added ${displayFriendName} as a friend!`, "success");
                 await renderFriendsList();
+                if (activeSearchedProfile && activeSearchedProfile.uid === friendUid) {
+                    renderPlayerProfile(activeSearchedProfile.uid, activeSearchedProfile.data);
+                }
             } catch (err) {
                 console.error("Add friend error:", err);
                 showToast("Could not add friend.", "error");
@@ -1723,8 +1994,12 @@
                 await updateDoc(doc(db, "users", currentUser.uid), {
                     friends: arrayRemove(friendUid)
                 });
+                currentUserFriends = currentUserFriends.filter(id => id !== friendUid);
                 showToast("Friend removed.", "info");
                 await renderFriendsList();
+                if (activeSearchedProfile && activeSearchedProfile.uid === friendUid) {
+                    renderPlayerProfile(activeSearchedProfile.uid, activeSearchedProfile.data);
+                }
             } catch (err) {
                 showToast("Could not remove friend.", "error");
             }
@@ -1737,6 +2012,7 @@
             try {
                 const mySnap = await getDoc(doc(db, "users", currentUser.uid));
                 const friendUids = mySnap.exists() ? (mySnap.data().friends || []) : [];
+                currentUserFriends = [...friendUids];
 
                 if (friendUids.length === 0) {
                     listEl.innerHTML = `<div class="text-center py-6 text-xs text-zinc-400">No friends added yet. Search a username above to add one!</div>`;
@@ -1751,6 +2027,7 @@
                     const data = snap.data();
                     const daily = data.dailyProgress;
                     const playedToday = daily && daily.date === today;
+                    const pColor = (data.stats?.played || 0) >= 10 ? data.nameColor : null;
 
                     let statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-400">Not started</span>`;
                     if (playedToday) {
@@ -1767,7 +2044,7 @@
                     return `
                         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex items-center justify-between gap-2">
                             <button type="button" onclick="closeModal('friends-modal'); switchPage('players'); viewPlayerProfile('${uid}');" class="min-w-0 text-left group">
-                                <div class="text-sm font-bold text-white truncate group-hover:text-[#FFCD00] transition">${data.username || "Unknown"}</div>
+                                <div class="text-sm font-bold text-white truncate group-hover:text-[#FFCD00] transition">${formatUsernameHTML(data.username || "Unknown", pColor)}</div>
                                 <div class="text-[11px] text-zinc-400 mt-0.5">
                                     Streak: <span class="text-[#FFCD00] font-bold">${data.stats?.currentStreak ?? 0}</span> • Max: ${data.stats?.maxStreak ?? 0}
                                 </div>
@@ -2340,6 +2617,7 @@
             recentGames = recentGames.slice(0, 30);
 
             saveStats();
+            updateAccountUI();
         }
 
         // =====================================================================
@@ -2372,10 +2650,8 @@
                 const animClass = (delayIdx) => isLatest ? `tile-animate delay-${delayIdx}` : "";
 
                 const distText = evalData.hometown.miles === 0
-                    ? "0 mi (Same City!)"
-                    : (distanceUnit === "MI"
-                        ? `${evalData.hometown.miles.toLocaleString()} mi ${evalData.hometown.bearing.arrow} ${evalData.hometown.bearing.cardinal}`
-                        : `${evalData.hometown.km.toLocaleString()} km ${evalData.hometown.bearing.arrow} ${evalData.hometown.bearing.cardinal}`);
+                    ? "Same City!"
+                    : `${evalData.hometown.bearing.arrow} ${evalData.hometown.bearing.cardinal}`;
 
                 return `
                     <div class="grid grid-cols-7 gap-2">
@@ -2628,6 +2904,9 @@
         window.switchPage = switchPage;
         window.handlePlayerSearch = handlePlayerSearch;
         window.viewPlayerProfile = viewPlayerProfile;
+        window.toggleFriendFromProfile = toggleFriendFromProfile;
+        window.saveNameColor = saveNameColor;
+        window.resetNameColor = resetNameColor;
         window.toggleLikeRecentGame = toggleLikeRecentGame;
         window.openAccountModal = openAccountModal;
         window.openLeaderboardModal = openLeaderboardModal;
@@ -2658,12 +2937,14 @@
                 currentUser = {
                     uid: user.uid,
                     email: user.email,
-                    username: user.displayName || user.email.split("@")[0]
+                    username: user.displayName || user.email.split("@")[0],
+                    nameColor: null
                 };
                 updateAccountUI();
                 await loadCloudUserData(user.uid);
             } else {
                 currentUser = null;
+                currentUserFriends = [];
                 updateAccountUI();
                 loadGuestStats();
                 restoreGuestDailyProgress();
