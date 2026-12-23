@@ -80,6 +80,13 @@
         .mtu-glow {
             box-shadow: 0 0 25px rgba(255, 205, 0, 0.14);
         }
+
+        .gold-glow-name {
+            text-shadow:
+                0 0 6px rgba(255, 205, 0, 0.9),
+                0 0 12px rgba(255, 205, 0, 0.65),
+                0 0 20px rgba(255, 205, 0, 0.45);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col track-pattern selection:bg-[#FFCD00] selection:text-black">
@@ -300,7 +307,7 @@
                             <p class="text-[11px] text-zinc-300 leading-snug">
                                 <span class="text-green-400 font-semibold">Green:</span> Exact same hometown (0 mi).<br>
                                 <span class="text-yellow-400 font-semibold">Yellow:</span> Within 100 miles (161 km).<br>
-                                <span class="text-[#FFCD00] font-semibold">Compass Arrow:</span> Direction from guessed city to target city.
+                                Shows the distance between the guessed city and target city.
                             </p>
                         </div>
                     </div>
@@ -491,7 +498,7 @@
 
     <!-- Footer -->
     <footer class="border-t border-zinc-900 py-4 px-4 text-center text-xs text-zinc-500">
-        Michigan Tech Huskies XC & Track & Field Fan Game • Resets Daily at Midnight
+        Michigan Tech Huskies XC & Track & Field Game • Resets Daily at Midnight • Not Affiliated With Michigan Tech
     </footer>
 
     <!-- ===================================================================== -->
@@ -669,13 +676,10 @@
 
                     <div id="name-color-unlocked" class="hidden space-y-2.5">
                         <p class="text-[11px] text-zinc-400">Pick one color for your username across profiles, leaderboards, and friends.</p>
-                        <div class="flex items-center gap-2">
-                            <input
-                                type="color"
-                                id="name-color-picker"
-                                value="#FFCD00"
-                                class="w-11 h-9 rounded-lg bg-zinc-950 border border-zinc-700 cursor-pointer p-0.5"
-                            />
+                        <div id="name-color-swatches" class="grid grid-cols-5 gap-2">
+                            <!-- Populated via JS -->
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
                             <button
                                 type="button"
                                 onclick="saveNameColor()"
@@ -716,12 +720,25 @@
     <!-- ===================================================================== -->
     <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[#18181B] border border-zinc-700 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-6 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-3">
                 <div>
-                    <h2 class="text-lg font-black text-white">LONGEST <span class="text-[#FFCD00]">STREAKS</span></h2>
-                    <p class="text-[11px] text-zinc-400">Top all-time Husky Mungle streaks</p>
+                    <h2 id="leaderboard-title" class="text-lg font-black text-white">CURRENT <span class="text-[#FFCD00]">STREAKS</span></h2>
+                    <p id="leaderboard-subtitle" class="text-[11px] text-zinc-400">Active streaks (miss a day and you're removed)</p>
                 </div>
                 <button onclick="closeModal('leaderboard-modal')" class="p-1.5 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white">✕</button>
+            </div>
+
+            <!-- 3-Tab Leaderboard Switcher -->
+            <div class="grid grid-cols-3 gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800 mb-3">
+                <button type="button" data-lb-tab="current" onclick="switchLeaderboardTab('current')" class="lb-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-[#FFCD00] text-black transition">
+                    Current Streak
+                </button>
+                <button type="button" data-lb-tab="alltime" onclick="switchLeaderboardTab('alltime')" class="lb-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white transition">
+                    All-Time Streak
+                </button>
+                <button type="button" data-lb-tab="plays" onclick="switchLeaderboardTab('plays')" class="lb-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white transition">
+                    Most Plays
+                </button>
             </div>
 
             <div id="leaderboard-list" class="flex-1 overflow-y-auto space-y-2 pr-1">
@@ -807,6 +824,17 @@
         // PATCH NOTES / UPDATE LOG (Add new entries at the top of this array!)
         // =====================================================================
         const PATCH_NOTES = [
+            {
+                version: "v1.0.4",
+                date: "December 23, 2026",
+                title: "Game Balances v2, User Color Fixes, User Leaderboards, and More!",
+                changes: [
+                    "Removed direction arrow from guessing (only distance in miles/km now).",
+                    "Added a Current Streak, All-Time Streak, and Most Plays Leaderboard.",
+                    "Switched bottom heading text.",
+                    "Fixed Roster."
+                ]
+            },
             {
                 version: "v1.0.3",
                 date: "December 22, 2026",
@@ -947,6 +975,7 @@
             { id: 26, name: "Lucy VanHaerents", gender: "Female", hometown: "Royal Oak, Michigan", lat: 42.4895, lng: -83.1446, xcPrSeconds: null, xcDist: "6K", eventGroup: "5k", yearJoined: 2026, relationship: "Single" },
             { id: 44, name: "Luke Morrison", gender: "Male", hometown: "St. Joseph, Michigan", lat: 42.1098, lng: -86.4800, xcPrSeconds: 1624.3, xcDist: "8K", eventGroup: "1500", yearJoined: 2023, relationship: "Teamcest" },
             { id: 48, name: "Luke Pravecek", gender: "Male", hometown: "Park Ridge, Illinois", lat: 42.0111, lng: -87.8406, xcPrSeconds: 1552.0, xcDist: "8K", eventGroup: "5k", yearJoined: 2023, relationship: "Teamcest" },
+            { id: 84, name: "Mark Göttel", gender: "Male", hometown: "Duluth, Minnesota", lat: 46.7867, lng: 92.1005, xcPrSeconds: 1628.0, xcDist: "8K", eventGroup: "10k", yearJoined: 2026, relationship: "Single" },
             { id: 30, name: "Matthew Carbajo", gender: "Male", hometown: "Grosse Ile, Michigan", lat: 42.1292, lng: -83.1449, xcPrSeconds: 1670.6, xcDist: "8K", eventGroup: "5k", yearJoined: 2026, relationship: "Single" },
             { id: 58, name: "Matthew Verellen", gender: "Male", hometown: "White Lake, Michigan", lat: 42.6581, lng: -83.5022, xcPrSeconds: 1567.6, xcDist: "8K", eventGroup: "10k", yearJoined: 2025, relationship: "Teamcest" },
             { id: 45, name: "Matthias Morse", gender: "Male", hometown: "New Era, Michigan", lat: 43.5586, lng: -86.3456, xcPrSeconds: 1529.4, xcDist: "8K", eventGroup: "1500", yearJoined: 2025, relationship: "Teamcest" },
@@ -1041,28 +1070,89 @@
         // =====================================================================
         // USERNAME COLOR & HTML ESCAPING HELPERS
         // =====================================================================
+        const ALLOWED_NAME_COLORS = [
+            { name: "Black", hex: "#000000" },
+            { name: "White", hex: "#FFFFFF" },
+            { name: "Yellow", hex: "#FFCD00" },
+            { name: "Red", hex: "#EF4444" },
+            { name: "Orange", hex: "#F97316" },
+            { name: "Green", hex: "#22C55E" },
+            { name: "Blue", hex: "#3B82F6" },
+            { name: "Purple", hex: "#A855F7" },
+            { name: "Pink", hex: "#EC4899" },
+            { name: "Brown", hex: "#92400E" }
+        ];
+        const ALLOWED_COLOR_HEXES = new Set(ALLOWED_NAME_COLORS.map(c => c.hex.toUpperCase()));
+        let selectedNameColor = "#FFCD00";
+
         function escapeHtml(str) {
             return String(str ?? "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
-        function formatUsernameHTML(username, nameColor = null) {
+        function hasGoldGlow(username, gamesPlayed = 0) {
+            const safeName = String(username || "").toLowerCase();
+            return safeName === "ray" || (gamesPlayed || 0) >= 100;
+        }
+
+        function renderColorSwatches() {
+            const container = document.getElementById("name-color-swatches");
+            if (!container) return;
+
+            container.innerHTML = ALLOWED_NAME_COLORS.map(c => {
+                const isSelected = selectedNameColor.toUpperCase() === c.hex.toUpperCase();
+                return `
+                    <button
+                        type="button"
+                        onclick="selectNameColor('${c.hex}')"
+                        title="${c.name}"
+                        class="flex flex-col items-center gap-1 p-1.5 rounded-lg border transition ${
+                            isSelected
+                                ? "border-[#FFCD00] bg-zinc-800"
+                                : "border-zinc-700 bg-zinc-950 hover:border-zinc-500"
+                        }"
+                    >
+                        <span class="w-6 h-6 rounded-full border border-zinc-600" style="background-color: ${c.hex};"></span>
+                        <span class="text-[9px] font-bold text-zinc-300 leading-none">${c.name}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectNameColor(hex) {
+            const normalized = String(hex || "").toUpperCase();
+            if (!ALLOWED_COLOR_HEXES.has(normalized)) return;
+            selectedNameColor = normalized;
+            renderColorSwatches();
+        }
+
+        function formatUsernameHTML(username, nameColor = null, gamesPlayed = 0) {
             const safeName = String(username || "Unknown");
-            // Special rule for username "ray": 1st letter black, 2nd letter yellow, 3rd letter black
+            const glowClass = hasGoldGlow(safeName, gamesPlayed) ? "gold-glow-name" : "";
+
+            // Special rule for username "ray": 1st letter black, 2nd letter yellow, 3rd letter black + gold glow
             if (safeName.toLowerCase() === "ray") {
                 const c0 = escapeHtml(safeName.charAt(0));
                 const c1 = escapeHtml(safeName.charAt(1));
                 const c2 = escapeHtml(safeName.charAt(2));
-                const blackStyle = "color: #000000; text-shadow: 0 0 2px rgba(255, 205, 0, 0.85), 0 0 1px #FFCD00;";
-                return `<span class="inline-flex items-baseline"><span style="${blackStyle}">${c0}</span><span style="color: #FFCD00;">${c1}</span><span style="${blackStyle}">${c2}</span></span>`;
+                const blackStyle = "color: #000000; text-shadow: 0 0 3px rgba(255, 205, 0, 0.95), 0 0 8px rgba(255, 205, 0, 0.75);";
+                return `<span class="inline-flex items-baseline ${glowClass}"><span style="${blackStyle}">${c0}</span><span style="color: #FFCD00;">${c1}</span><span style="${blackStyle}">${c2}</span></span>`;
             }
 
-            if (nameColor && /^#[0-9a-fA-F]{6}$/.test(String(nameColor))) {
-                return `<span style="color: ${nameColor};">${escapeHtml(safeName)}</span>`;
+            const upperColor = nameColor ? String(nameColor).toUpperCase() : "";
+            if (upperColor && ALLOWED_COLOR_HEXES.has(upperColor)) {
+                const extraBlackShadow = upperColor === "#000000" && !glowClass
+                    ? "text-shadow: 0 0 2px rgba(255,255,255,0.45);"
+                    : "";
+                return `<span class="${glowClass}" style="color: ${upperColor}; ${extraBlackShadow}">${escapeHtml(safeName)}</span>`;
+            }
+
+            if (glowClass) {
+                return `<span class="${glowClass}">${escapeHtml(safeName)}</span>`;
             }
 
             return escapeHtml(safeName);
@@ -1079,10 +1169,13 @@
                 return;
             }
 
-            const picker = document.getElementById("name-color-picker");
-            const btn = document.getElementById("btn-save-name-color");
-            const color = picker ? picker.value : "#FFCD00";
+            const color = selectedNameColor.toUpperCase();
+            if (!ALLOWED_COLOR_HEXES.has(color)) {
+                showToast("Please choose one of the unlocked colors.", "error");
+                return;
+            }
 
+            const btn = document.getElementById("btn-save-name-color");
             btn.disabled = true;
             btn.textContent = "Saving...";
             try {
@@ -1224,7 +1317,7 @@
                             onclick="viewPlayerProfile('${d.id}')"
                             class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#FFCD00]/50 text-xs font-bold text-zinc-200 transition flex items-center gap-1.5"
                         >
-                            <span>${formatUsernameHTML(uname, pColor)}</span>
+                            <span>${formatUsernameHTML(uname, pColor, data.stats?.played || 0)}</span>
                             <span class="text-[10px] text-[#FFCD00] font-black">${data.stats?.maxStreak ?? 0}</span>
                         </button>
                     `;
@@ -1338,7 +1431,7 @@
             const curStreak = pStats.currentStreak || 0;
             const maxStreak = pStats.maxStreak || 0;
             const pColor = played >= 10 ? data.nameColor : null;
-            const formattedName = formatUsernameHTML(username, pColor);
+            const formattedName = formatUsernameHTML(username, pColor, played);
 
             const isMe = currentUser && currentUser.uid === uid;
             const isFriend = currentUser && currentUserFriends.includes(uid);
@@ -1567,7 +1660,7 @@
                 const isRay = (currentUser.username || "").toLowerCase() === "ray";
                 const eligibleColor = (stats.played || 0) >= 10 || isRay;
                 const displayColor = eligibleColor ? currentUser.nameColor : null;
-                const styledUsername = formatUsernameHTML(currentUser.username, displayColor);
+                const styledUsername = formatUsernameHTML(currentUser.username, displayColor, stats.played || 0);
 
                 btnLabel.innerHTML = styledUsername;
                 statsSubtitle.textContent = `Signed in as ${currentUser.username} (${currentUser.email})`;
@@ -1583,7 +1676,6 @@
                 const unlockedEl = document.getElementById("name-color-unlocked");
                 const rayEl = document.getElementById("name-color-ray-special");
                 const gamesLeftEl = document.getElementById("name-color-games-left");
-                const pickerEl = document.getElementById("name-color-picker");
 
                 if (isRay) {
                     badgeEl.textContent = "Special";
@@ -1597,7 +1689,10 @@
                     lockedEl.classList.add("hidden");
                     rayEl.classList.add("hidden");
                     unlockedEl.classList.remove("hidden");
-                    if (pickerEl) pickerEl.value = currentUser.nameColor || "#FFCD00";
+                    selectedNameColor = (currentUser.nameColor && ALLOWED_COLOR_HEXES.has(String(currentUser.nameColor).toUpperCase()))
+                        ? String(currentUser.nameColor).toUpperCase()
+                        : "#FFCD00";
+                    renderColorSwatches();
                 } else {
                     badgeEl.textContent = "10+ Games";
                     badgeEl.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400";
@@ -1862,18 +1957,60 @@
         }
 
         // =====================================================================
-        // LEADERBOARD (LONGEST STREAKS)
+        // LEADERBOARD (CURRENT STREAK / ALL-TIME STREAK / MOST PLAYS)
         // =====================================================================
-        async function openLeaderboardModal() {
+        let activeLeaderboardTab = "current"; // "current" | "alltime" | "plays"
+
+        function getYesterdayKey() {
+            const now = new Date();
+            now.setDate(now.getDate() - 1);
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function switchLeaderboardTab(tab) {
+            activeLeaderboardTab = tab;
+            document.querySelectorAll(".lb-tab-btn").forEach(btn => {
+                if (btn.dataset.lbTab === tab) {
+                    btn.className = "lb-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-[#FFCD00] text-black transition";
+                } else {
+                    btn.className = "lb-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold text-zinc-400 hover:text-white transition";
+                }
+            });
+
+            const titleEl = document.getElementById("leaderboard-title");
+            const subEl = document.getElementById("leaderboard-subtitle");
+            if (tab === "current") {
+                titleEl.innerHTML = `CURRENT <span class="text-[#FFCD00]">STREAKS</span>`;
+                subEl.textContent = "Active streaks (miss a day and you're removed)";
+            } else if (tab === "alltime") {
+                titleEl.innerHTML = `ALL-TIME <span class="text-[#FFCD00]">STREAKS</span>`;
+                subEl.textContent = "Longest streaks without missing a day";
+            } else {
+                titleEl.innerHTML = `MOST <span class="text-[#FFCD00]">PLAYS</span>`;
+                subEl.textContent = "Most total MTU Mungle games played";
+            }
+
+            loadLeaderboardData(tab);
+        }
+
+        async function openLeaderboardModal(tab = activeLeaderboardTab) {
             openModal("leaderboard-modal");
+            switchLeaderboardTab(tab);
+        }
+
+        async function loadLeaderboardData(tab) {
             const listEl = document.getElementById("leaderboard-list");
             listEl.innerHTML = `<div class="text-center py-6 text-xs text-zinc-400">Loading leaderboard...</div>`;
 
             try {
+                const orderField = tab === "plays"
+                    ? "stats.played"
+                    : (tab === "alltime" ? "stats.maxStreak" : "stats.currentStreak");
+
                 const q = query(
                     collection(db, "users"),
-                    orderBy("stats.maxStreak", "desc"),
-                    limit(25)
+                    orderBy(orderField, "desc"),
+                    limit(50)
                 );
                 const snap = await getDocs(q);
 
@@ -1882,16 +2019,47 @@
                     return;
                 }
 
+                const today = getTodayKey();
+                const yesterday = getYesterdayKey();
+
+                let docs = snap.docs;
+
+                // Current Streak leaderboard: automatically exclude anyone who missed a day
+                if (tab === "current") {
+                    docs = docs.filter(d => {
+                        const data = d.data();
+                        const curStreak = data.stats?.currentStreak ?? 0;
+                        if (curStreak <= 0) return false;
+                        const lastDate = data.dailyProgress?.date || "";
+                        const playedRecentDay = lastDate === today || lastDate === yesterday;
+                        return playedRecentDay;
+                    });
+                }
+
+                docs = docs.slice(0, 25);
+
+                if (docs.length === 0) {
+                    listEl.innerHTML = `<div class="text-center py-6 text-xs text-zinc-400">No active streaks right now.</div>`;
+                    return;
+                }
+
                 let rank = 1;
-                listEl.innerHTML = snap.docs.map(d => {
+                listEl.innerHTML = docs.map(d => {
                     const data = d.data();
                     const isMe = currentUser && d.id === currentUser.uid;
+                    const played = data.stats?.played ?? 0;
                     const maxStreak = data.stats?.maxStreak ?? 0;
                     const curStreak = data.stats?.currentStreak ?? 0;
-                    const pColor = (data.stats?.played || 0) >= 10 ? data.nameColor : null;
+                    const pColor = played >= 10 ? data.nameColor : null;
                     const badgeColor = rank === 1
                         ? "bg-[#FFCD00] text-black"
                         : (rank === 2 ? "bg-zinc-300 text-black" : (rank === 3 ? "bg-amber-700 text-white" : "bg-zinc-800 text-zinc-300"));
+
+                    const primaryValue = tab === "plays" ? played : (tab === "alltime" ? maxStreak : curStreak);
+                    const primaryLabel = tab === "plays" ? "Plays" : (tab === "alltime" ? "Max" : "Streak");
+                    const subStat = tab === "plays"
+                        ? `Max streak: ${maxStreak}`
+                        : (tab === "alltime" ? `Current streak: ${curStreak}` : `Played: ${played}`);
 
                     const row = `
                         <button type="button" onclick="closeModal('leaderboard-modal'); switchPage('players'); viewPlayerProfile('${d.id}');" class="w-full text-left flex items-center justify-between gap-3 p-3 rounded-xl border hover:border-[#FFCD00]/50 transition ${isMe ? "bg-[#FFCD00]/10 border-[#FFCD00]/40" : "bg-zinc-900 border-zinc-800"}">
@@ -1901,14 +2069,14 @@
                                 </span>
                                 <div class="min-w-0">
                                     <div class="text-sm font-bold text-white truncate">
-                                        ${formatUsernameHTML(data.username || "Unknown", pColor)}${isMe ? ` <span class="text-[10px] text-[#FFCD00]">(You)</span>` : ""}
+                                        ${formatUsernameHTML(data.username || "Unknown", pColor, played)}${isMe ? ` <span class="text-[10px] text-[#FFCD00]">(You)</span>` : ""}
                                     </div>
-                                    <div class="text-[11px] text-zinc-400">Current streak: ${curStreak}</div>
+                                    <div class="text-[11px] text-zinc-400">${subStat}</div>
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
-                                <div class="text-lg font-black text-[#FFCD00] leading-none">${maxStreak}</div>
-                                <div class="text-[10px] uppercase tracking-wider text-zinc-400">Max</div>
+                                <div class="text-lg font-black text-[#FFCD00] leading-none">${primaryValue}</div>
+                                <div class="text-[10px] uppercase tracking-wider text-zinc-400">${primaryLabel}</div>
                             </div>
                         </button>
                     `;
@@ -2044,7 +2212,7 @@
                     return `
                         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex items-center justify-between gap-2">
                             <button type="button" onclick="closeModal('friends-modal'); switchPage('players'); viewPlayerProfile('${uid}');" class="min-w-0 text-left group">
-                                <div class="text-sm font-bold text-white truncate group-hover:text-[#FFCD00] transition">${formatUsernameHTML(data.username || "Unknown", pColor)}</div>
+                                <div class="text-sm font-bold text-white truncate group-hover:text-[#FFCD00] transition">${formatUsernameHTML(data.username || "Unknown", pColor, data.stats?.played || 0)}</div>
                                 <div class="text-[11px] text-zinc-400 mt-0.5">
                                     Streak: <span class="text-[#FFCD00] font-bold">${data.stats?.currentStreak ?? 0}</span> • Max: ${data.stats?.maxStreak ?? 0}
                                 </div>
@@ -2649,9 +2817,10 @@
                 const evalData = evaluateGuess(guess, targetAthlete);
                 const animClass = (delayIdx) => isLatest ? `tile-animate delay-${delayIdx}` : "";
 
-                const distText = evalData.hometown.miles === 0
-                    ? "Same City!"
-                    : `${evalData.hometown.bearing.arrow} ${evalData.hometown.bearing.cardinal}`;
+                const distValue = distanceUnit === "MI"
+                    ? `${evalData.hometown.miles} mi`
+                    : `${evalData.hometown.km} km`;
+                const distText = evalData.hometown.miles === 0 ? "Same City!" : distValue;
 
                 return `
                     <div class="grid grid-cols-7 gap-2">
@@ -2909,6 +3078,8 @@
         window.resetNameColor = resetNameColor;
         window.toggleLikeRecentGame = toggleLikeRecentGame;
         window.openAccountModal = openAccountModal;
+        window.selectNameColor = selectNameColor;
+        window.switchLeaderboardTab = switchLeaderboardTab;
         window.openLeaderboardModal = openLeaderboardModal;
         window.openFriendsModal = openFriendsModal;
         window.handleAddFriend = handleAddFriend;
